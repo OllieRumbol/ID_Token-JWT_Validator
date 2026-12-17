@@ -16,6 +16,15 @@
     <!-- A placeholder for local builds. CI sets the release version from the tag. -->
     <Version>0.0.0-local</Version>
     <PackageReleaseNotes>
+Changes in 2.0.1, compared with 2.0.0
+
+Security fix:
+- The package now depends on Microsoft.Bcl.Cryptography 10.0.16. Version 2.0.0 brought in version 10.0.2 through the Microsoft IdentityModel packages, and that version has a known high severity vulnerability (CVE-2026-128145, GHSA-jhxf-6qff-p2jg).
+
+Other changes:
+- A clearer package description, and a README that links to the documentation site.
+- The library's C# code has not changed.
+
 Changes in 2.0.0, compared with 1.0.3
 
 Breaking changes:
