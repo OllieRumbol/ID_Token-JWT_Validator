@@ -7,7 +7,7 @@
     <Company>JWTValidator.io</Company>
     <Product>JWTValidator</Product>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>A library that simplifies the process of validating JWTs</Description>
+    <Description>Validate a JWT in C# in a few readable lines, without learning Microsoft's IdentityModel types first. Made for ID tokens from an OpenID Connect sign-in.</Description>
     <PackageIcon>icon.png</PackageIcon>
     <RepositoryUrl>https://github.com/OllieRumbol/ID_Token-JWT_Validator</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
