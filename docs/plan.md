@@ -3,7 +3,7 @@
 > **What this document is for:** It answers *how will we build it?* It turns the approved requirements in spec.md into a design, and it is agreed before any code is written.
 
 Status: Approved
-Last updated: 2026-10-23
+Last updated: 2026-12-18
 
 ---
 
@@ -64,6 +64,7 @@ There are no secrets. Nothing is stored in GitHub secrets or in user secrets.
 ```
 global.json                               SDK version
 .github/workflows/ci.yml                  Build, test, pack, and publish on tags
+.github/dependabot.yml                    Weekly package and action updates (section 6)
 docs/adr/0001-release-by-tag-with-trusted-publishing.md
 
 JWTValidator/
@@ -205,7 +206,10 @@ Re-running the publish job is safe until a push succeeds. After that, a re-run f
 | Pull requests from forks | They run the build job only. The publish job runs only for tag pushes, and only maintainers can push tags. GitHub does not issue identity tokens to fork pull requests. |
 | Personal data | The real token is removed from the console app and the tests (spec section 6.1.10, item 2). Test tokens are generated at run time with random secrets. |
 | Personal-data logging | The `ShowPII` line is removed (spec section 6.1.5). |
-| Third-party actions | First-party actions only: `actions/checkout`, `actions/setup-dotnet`, `actions/upload-artifact`, `actions/download-artifact` and `NuGet/login`. Pinned to their current major version. `NuGet/login` runs with `id-token: write`; pinning it to a commit hash was considered and rejected, because it is published by the NuGet team, it runs only on tags that the maintainer pushes, and a hash needs manual updates. |
+| Third-party actions | First-party actions only: `actions/checkout`, `actions/setup-dotnet`, `actions/upload-artifact`, `actions/download-artifact` and `NuGet/login`. Pinned to their current major version. `NuGet/login` runs with `id-token: write`; pinning it to a commit hash was considered and rejected, because it is published by the NuGet team, and it runs only on tags that the maintainer pushes. |
+| Dependency updates | `.github/dependabot.yml`. Each Monday at 07:00 London time, Dependabot proposes updates to the NuGet packages and the GitHub Actions. A version must be 7 days old first. The maintainer reviews and merges each pull request. A merge does not publish a release. |
+| Security updates | Dependabot proposes a fix for a vulnerable NuGet package without the 7-day wait, in one grouped pull request. The maintainer turns this on in the repository settings. |
+| Versions updated by hand | Major versions of `Microsoft.Extensions.*` and `Microsoft.Bcl.*`. They follow the .NET version in `Directory.Build.props`, so they move together with it. |
 | Job time limits | Each job has `timeout-minutes: 15`, so a stuck run cannot use minutes for hours. |
 | Old token in git history | Not changed (spec section 3, non-goals). |
 
